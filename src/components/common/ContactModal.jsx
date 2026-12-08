@@ -93,17 +93,13 @@ function ContactCard() {
 }
 
 function ContactModal({ onClose }) {
-  // Она закрывает модальное окно
 
   useEffect(() => {
-    // Выполняем код после появления компонента
 
     const handleResize = () => {
       if (window.innerWidth >= 768) {
-        // 768px и больше считаем desktop-версией
 
         onClose();
-        // Если перешли на desktop — закрываем мобильное окно
       }
     };
 
@@ -112,7 +108,6 @@ function ContactModal({ onClose }) {
       window.removeEventListener("resize", handleResize);
     };
   }, [onClose]);
-  // useEffect будет зависеть от функции onClose
 
   return (
     <>
@@ -121,7 +116,6 @@ function ContactModal({ onClose }) {
       <motion.div
         className="fixed inset-0 z-[100] bg-black/25 backdrop-blur-[2px] md:hidden"
         onClick={onClose}
-        // Нажатие на затемнённый фон закрывает окно
 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -143,7 +137,6 @@ function ContactModal({ onClose }) {
           }}
         >
           <ContactCard />
-          {/* Показываем карточку контактов */}
 
           <button
             type="button"

@@ -4,14 +4,11 @@ import { Link } from "react-router-dom";
 
 export default function DealOfDay({ products = [] }) {
   const deals = useMemo(() => {
-    // Если API содержит dealOfDay — используем их
     const markedDeals = products.filter((product) => product.dealOfDay);
 
     if (markedDeals.length > 0) {
       return markedDeals.slice(0, 5);
     }
-
-    // Если такого поля нет — берём первые 5 товаров из API
     return products.slice(0, 5);
   }, [products]);
 

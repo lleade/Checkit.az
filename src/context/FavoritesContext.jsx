@@ -2,7 +2,6 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const FavoritesContext = createContext();
 
-// Безопасное чтение из localStorage
 const getSavedFavorites = () => {
   try {
     const saved = localStorage.getItem("favorites");

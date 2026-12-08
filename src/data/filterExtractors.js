@@ -1,4 +1,3 @@
-// Нормализует "сырые" значения specifications в укороченные бакеты для фильтров
 export const filterExtractors = {
   Prosessor: (raw) => {
     const intel = raw.match(/Intel Core (Ultra \d|i\d|\d)/i);
@@ -44,10 +43,8 @@ export function normalizeSpecValue(key, rawValue) {
   return extractor ? extractor(str) : str;
 }
 
-// Единая точка получения значения фильтра для товара —
-// используется и в CategoryFilters (сбор опций), и в CategoryPage (сравнение)
 export function getFilterValue(product, key) {
   if (key === "brand") return product.brand;
-  if (key === "subcategory") return product.category; // хранит slug подкатегории
+  if (key === "subcategory") return product.category;
   return normalizeSpecValue(key, product.specifications?.[key]);
 }

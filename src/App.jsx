@@ -25,25 +25,18 @@ export default function App() {
       <ScrollToTop />
 
       <Routes>
-        {/* Главная */}
         <Route path="/" element={<Home />} />
 
-        {/* Товар */}
         <Route path="/product/:id" element={<ProductPage />} />
 
-        {/* Избранное */}
         <Route path="/favorites" element={<Favorites />} />
 
-        {/* Корзина */}
         <Route path="/cart" element={<CartPage />} />
 
-        {/* Оформление заказа */}
         <Route path="/checkout" element={<CheckoutPage />} />
 
-        {/* Локация */}
         <Route path="/location" element={<LocationPage />} />
 
-        {/* Категории */}
         <Route path="/category/:categorySlug" element={<CategoryPage />} />
 
         <Route
@@ -51,30 +44,22 @@ export default function App() {
           element={<CategoryPage />}
         />
 
-        {/* Поиск */}
         <Route path="/search" element={<SearchPage />} />
 
-        {/* Профиль */}
         <Route path="/profile" element={<ProfilePage />} />
 
-        {/* Бренды */}
         <Route path="/brands" element={<BrandsPage />} />
 
         <Route path="/brand/:slug" element={<BrandPage />} />
 
-        {/* Списки товаров */}
         <Route path="/products/:filterType" element={<ProductsPage />} />
 
-        {/* Блог */}
         <Route path="/blog/:id" element={<BlogPage />} />
 
-        {/* Про нас */}
         <Route path="/haqqimizda" element={<AboutPage />} />
 
-        {/* Часто задаваемые вопросы */}
         <Route path="/faq" element={<FAQPage />} />
 
-        {/* 404 страница */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

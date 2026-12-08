@@ -89,7 +89,6 @@ export default function Header() {
   const searchRef = useRef(null);
   const profileRef = useRef(null);
 
-  // Открытие контактов из Footer
   useEffect(() => {
     const handleOpenContact = () => {
       setContactOpen(true);
@@ -102,7 +101,6 @@ export default function Header() {
     };
   }, []);
 
-  // Открытие профиля из MobileBottomNav
   useEffect(() => {
     const handleOpenProfile = () => {
       if (!isLoggedIn) {
@@ -117,7 +115,6 @@ export default function Header() {
     };
   }, [isLoggedIn]);
 
-  // Получаем пользователя
   useEffect(() => {
     const loggedIn = localStorage.getItem("isLoggedIn") === "true";
     const savedUser = localStorage.getItem("user");
@@ -132,7 +129,7 @@ export default function Header() {
     }
   }, []);
 
-  // Scroll
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 80);
@@ -149,7 +146,6 @@ export default function Header() {
     };
   }, []);
 
-  // Закрытие при клике снаружи
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -179,14 +175,12 @@ export default function Header() {
     };
   }, []);
 
-  // Закрываем открытые элементы при переходе
   useEffect(() => {
     setIsSearchOpen(false);
     setContactOpen(false);
     setProfileMenuOpen(false);
   }, [location.pathname, location.search]);
 
-  // Поиск
   const suggestions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 

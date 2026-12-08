@@ -1,8 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const CartContext = createContext();
-
-// Безопасное чтение из localStorage
 const getSavedCart = () => {
   try {
     const saved = localStorage.getItem("cart");
@@ -35,8 +33,6 @@ export function CartProvider({ children }) {
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
-
-  // Добавить товар
   const addToCart = (product) => {
     setCart((prev) => {
       const existingProduct = prev.find(
@@ -67,7 +63,6 @@ export function CartProvider({ children }) {
     });
   };
 
-  // Увеличить количество
   const increaseQuantity = (id) => {
     setCart((prev) =>
       prev.map((item) =>
@@ -84,7 +79,6 @@ export function CartProvider({ children }) {
     );
   };
 
-  // Уменьшить количество
   const decreaseQuantity = (id) => {
     setCart((prev) =>
       prev
@@ -103,32 +97,27 @@ export function CartProvider({ children }) {
     );
   };
 
-  // Удалить товар
   const removeFromCart = (id) => {
     setCart((prev) =>
       prev.filter((item) => item.id !== id)
     );
   };
 
-  // Очистить корзину
   const clearCart = () => {
     setCart([]);
   };
 
-  // Общее количество товаров
   const cartCount = cart.reduce(
     (total, item) => total + (Number(item.quantity) || 0),
     0
   );
 
-  // Общая стоимость
   const cartTotal = cart.reduce(
     (total, item) =>
       total + (Number(item.price) || 0) * (Number(item.quantity) || 0),
     0
   );
 
-  // Проверка товара
   const isInCart = (id) => {
     return cart.some((item) => item.id === id);
   };

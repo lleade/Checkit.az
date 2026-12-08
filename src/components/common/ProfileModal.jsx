@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 
 export default function ProfileModal({ onClose }) {
-  // onClose — функция для закрытия модального окна
-
   const [isLogin, setIsLogin] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -12,7 +10,6 @@ export default function ProfileModal({ onClose }) {
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape") {
-        // Проверяем, была ли нажата Escape
 
         onClose();
       }
@@ -25,7 +22,6 @@ export default function ProfileModal({ onClose }) {
   }, [onClose]);
 
   useEffect(() => {
-    // Второй useEffect отвечает за прокрутку страницы
 
     document.body.style.overflow = "hidden";
     return () => {
@@ -34,31 +30,24 @@ export default function ProfileModal({ onClose }) {
   }, []);
 
   const handleSubmit = (e) => {
-    // Функция обработки отправки формы
 
     e.preventDefault();
     setError("");
     setSuccess("");
     const cleanEmail = email.trim().toLowerCase();
-    // Убираем лишние пробелы из email
 
     // =========================
     //       РЕГИСТРАЦИЯ
     // =========================
 
     if (!isLogin) {
-      // Если isLogin = false, выполняем регистрацию
 
       const savedUsers = localStorage.getItem("users");
       const users = savedUsers ? JSON.parse(savedUsers) : [];
-      // Если пользователи есть — превращаем JSON обратно в массив
-      // Если пользователей нет — создаём пустой массив
 
       const existingUser = users.find((user) => user.email === cleanEmail);
-      // find ищет пользователя с таким email
 
       if (existingUser) {
-        // Если пользователь с таким email уже существует
 
         setError("Bu e-poçt artıq qeydiyyatdan keçib");
         return;
@@ -70,8 +59,6 @@ export default function ProfileModal({ onClose }) {
       };
 
       users.push(newUser);
-
-      // Сохраняем всех пользователей
       localStorage.setItem("users", JSON.stringify(users));
       localStorage.setItem("user", JSON.stringify(newUser));
       localStorage.setItem("isLoggedIn", "true");
@@ -92,7 +79,6 @@ export default function ProfileModal({ onClose }) {
     const savedUsers = localStorage.getItem("users");
 
     if (!savedUsers) {
-      // Если пользователей вообще нет
 
       setError("İlk öncə qeydiyyatdan keçin");
       return;
@@ -102,8 +88,6 @@ export default function ProfileModal({ onClose }) {
     const user = users.find(
       (user) => user.email === cleanEmail && user.password === password,
     );
-    // Ищем пользователя,
-    // у которого совпадают email И пароль
 
     if (!user) {
       setError("E-poçt və ya şifrə yanlışdır");
@@ -122,7 +106,6 @@ export default function ProfileModal({ onClose }) {
   };
 
   const switchMode = () => {
-    // Функция переключения между входом и регистрацией
 
     setIsLogin(!isLogin);
     setEmail("");
@@ -135,10 +118,8 @@ export default function ProfileModal({ onClose }) {
     <div
       className="fixed inset-0 z-[999] flex items-center justify-center bg-gray-900/50 px-4 backdrop-blur-[1px]"
       onMouseDown={(e) => {
-        // Обрабатываем нажатие мыши
 
         if (e.target === e.currentTarget) {
-          // Проверяем, что клик был именно по фону
           onClose();
         }
       }}
