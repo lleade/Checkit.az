@@ -1,4 +1,4 @@
-const API_URL = "https://rocky-encounter-varsity.ngrok-free.dev";
+const API_URL = "https://checkit-api-juhb.onrender.com";
 const API_HEADERS = { "ngrok-skip-browser-warning": "true" };
 const PRODUCTS_COUNT = 88;
 
