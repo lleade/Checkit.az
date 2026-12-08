@@ -15,21 +15,22 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
-  const id = Number(req.url.slice(1));
+  const pathname = new URL(req.url, "http://localhost").pathname;
 
-  if (req.method === "GET" && req.url === "/") {
-    res.end(JSON.stringify(products));
-    return;
+  if (req.method === "GET" && pathname === "/") {
+    return res.end(JSON.stringify(products));
   }
 
-  if (
-    req.method === "GET" &&
-    Number.isInteger(id) &&
-    id >= 0 &&
-    id < products.length
-  ) {
-    res.end(JSON.stringify(products[id]));
-    return;
+  const id = Number(pathname.slice(1));
+
+  if (req.method === "GET" && Number.isInteger(id)) {
+    const product = products[id] ?? products.find(
+      (item) => item.id === id
+    );
+
+    if (product) {
+      return res.end(JSON.stringify(product));
+    }
   }
 
   res.writeHead(404);
